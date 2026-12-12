@@ -1606,7 +1606,7 @@ int bf_seg_query_multi(BfSeg *const *segs, int nsegs, const char *text,
     }
     /* Candidates: documents holding every term, or any term. */
     if (match_all) {
-        size_t order[BF_SEG_MAX_TERMS], i, j;
+        size_t order[BF_SEG_MAX_TERMS] = {0}, i, j;
         for (t = 0; t < terms.count; t++) {
             if (!views[t].count) goto done; /* a missing term matches nothing */
             order[t] = t;

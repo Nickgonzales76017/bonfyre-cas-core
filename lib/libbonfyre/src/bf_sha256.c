@@ -114,7 +114,7 @@ void bf_sha256_final(BfSha256 *c, uint8_t hash[32]) {
     }
 }
 
-static const char hex_lut[16] = "0123456789abcdef";
+static const char hex_lut[] = "0123456789abcdef";
 
 static void hash_to_hex(const uint8_t hash[32], char hex[65]) {
     for (int i = 0; i < 32; i++) {
