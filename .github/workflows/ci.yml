@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-14]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and test
+        run: make clean && make test
+
+      - name: Build and test (portable SHA-256 path)
+        run: make clean && make test CC="cc -DBONFYRE_SHA256_PORTABLE"
+
+  sanitizers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test under AddressSanitizer and UBSan
+        run: make clean && make test CC="cc -g -fsanitize=address,undefined -fno-sanitize-recover=undefined"

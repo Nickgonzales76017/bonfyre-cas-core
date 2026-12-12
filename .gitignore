@@ -1,4 +1,5 @@
 # build outputs
-*.o
 *.a
 *.dSYM/
+*.o
+cas_test

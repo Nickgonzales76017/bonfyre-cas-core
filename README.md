@@ -1,19 +1,30 @@
 # Bonfyre CAS Core
 
-Content-addressed storage core covering blob addressing (cas), typed record framing (kin), chunked segmentation (seg), and detached signatures (sig).
+[![ci](https://github.com/Nickgonzales76017/bonfyre-cas-core/actions/workflows/ci.yml/badge.svg)](https://github.com/Nickgonzales76017/bonfyre-cas-core/actions/workflows/ci.yml)
+
+A content-addressed chunk store in C. `.bfcas` splits input with content-defined chunking (min 512 B, average 2 KiB, max 8 KiB), addresses every chunk by the SHA-256 of its bytes, and keeps immutable copy-on-write snapshots over a shared chunk table. Reads re-hash each chunk and refuse corrupted files.
+
+Three companion formats from the same family are included:
+
+- `.bfseg`: immutable inverted-index segments with BM25 ranking.
+- `.bfsig`: per-item similarity sidecars (SimHash, MinHash, HyperLogLog).
+- `.bfkin`: a persisted union-find forest that groups related items into stories.
+
+All formats share a 32-byte header with a magic code, version, and body CRC-32.
 
 ## Build and test
 
 ```bash
-cc -O2 -Wall -Wextra -Werror -std=c11 -Ilib/libbonfyre/include \
-  -c lib/libbonfyre/bf_cas.c lib/libbonfyre/bf_kin.c lib/libbonfyre/bf_seg.c lib/libbonfyre/bf_sig.c
+make test
 ```
+
+`make test` builds `libbfcas.a` from the four core sources plus the SHA-256 implementation, then runs `tests/cas_test.c`: SHA-256 known-answer vectors, deterministic content-defined chunking, byte-exact put/get, deduplication, copy-on-write snapshots, and rejection of a corrupted store file.
 
 Verified standalone on macOS (arm64) as of December 2026. CI wiring in progress.
 
 ## Third-party code
 
-- None in this extracted core slice beyond standard libc toolchain usage.
+- None. The slice builds with a C11 compiler and libc only (`lib/libbonfyre/src/bf_sha256.c` is the project's own SHA-256).
 - Project-authored code in this repository is MIT-licensed (see LICENSE).
 
 ## Provenance
