@@ -20,7 +20,9 @@ make test
 
 `make test` builds `libbfcas.a` from the four core sources plus the SHA-256 implementation, then runs `tests/cas_test.c`: SHA-256 known-answer vectors, deterministic content-defined chunking, byte-exact put/get, deduplication, copy-on-write snapshots, and rejection of a corrupted store file.
 
-Verified standalone on macOS (arm64) as of December 2026. CI wiring in progress.
+CI runs on every push (see badge above).
+
+CI builds and tests on Linux (gcc) and macOS, and runs the tests under AddressSanitizer and UBSan on Linux.
 
 ## Third-party code
 
